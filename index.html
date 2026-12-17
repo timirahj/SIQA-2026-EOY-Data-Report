@@ -447,6 +447,7 @@ img.aph,.sp img{border-color:#3A3560;}
   #f10b .sec-hed{font-size:1.42rem!important;}
   .sgn .sg-logo{width:110px!important;}
 }
+#f02use .f-body p>strong,#f01 .f-body p>strong,#f02 .f-body p>strong,#f03 p>strong{color:#C4B5FD;}
 </style>
 </head>
 <body>
@@ -713,7 +714,7 @@ img.aph,.sp img{border-color:#3A3560;}
     <div class="finding-grid">
       <div class="f-stat">
         <span class="big" style="color:var(--vl);">4 in 5</span>
-        <span class="ctx">Q4 tracks did not name AI<br>songwriting assistance</span>
+        <span class="ctx">Q4 tracks where artists reported<br>no AI help with the songwriting</span>
       </div>
       <div class="f-body">
         <h3>What artists say<br>AI did on the record</h3>
@@ -1666,5 +1667,21 @@ if (top10El) {
 }
 </script>
 
+<script>
+/* Tells the page that embeds this report how tall it is, so the frame can show all of it. */
+(function(){
+  if(window.parent===window) return;
+  var last=0;
+  function send(){
+    var h=Math.ceil(document.documentElement.getBoundingClientRect().height);
+    if(h&&Math.abs(h-last)>1){last=h;window.parent.postMessage({type:'siqa-report-height',height:h},'*');}
+  }
+  window.addEventListener('load',send);
+  window.addEventListener('resize',send);
+  if(window.ResizeObserver){new ResizeObserver(send).observe(document.documentElement);}
+  if(document.fonts&&document.fonts.ready){document.fonts.ready.then(send);}
+  setTimeout(send,300);setTimeout(send,1500);setTimeout(send,4000);
+})();
+</script>
 </body>
 </html>
